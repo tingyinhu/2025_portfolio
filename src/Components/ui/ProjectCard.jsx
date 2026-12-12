@@ -24,7 +24,7 @@ const ProjectCard = ({ project }) => {
   return (
     <div className="border-1 border-orange-outline rounded-2xl overflow-hidden">
       {/* Project Image */}
-      <img src={image} alt={title} className="aspect-5/2 object-cover mb-3" />
+      <img loading="lazy" decoding="async" src={image} alt={title} className="aspect-5/2 object-cover mb-3" />
 
       <div className="p-4">
         {/* Tools Tags */}

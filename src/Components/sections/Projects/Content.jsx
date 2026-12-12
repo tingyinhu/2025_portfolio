@@ -27,6 +27,8 @@ const RenderContent = ({ content }) => {
                     part.type === "image" ? (
                       <Zoom key={partIdx}>
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={part.url}
                           alt={part.alt}
                           className={part.className}
@@ -78,6 +80,8 @@ const RenderContent = ({ content }) => {
                         part.type === "image" ? (
                           <Zoom key={partIdx}>
                             <img
+                              loading="lazy"
+                              decoding="async"
                               src={part.url}
                               alt={part.alt}
                               className={part.className || "w-full"}
@@ -103,13 +107,13 @@ const RenderContent = ({ content }) => {
     case "image":
       return (
         <Zoom>
-          <img src={content.url} alt={content.alt} className="w-full rounded" />
+          <img loading="lazy" decoding="async" src={content.url} alt={content.alt} className="w-full rounded" />
         </Zoom>
       );
 
     case "video":
       return (
-        <video controls className="w-full">
+        <video controls preload="metadata" className="w-full">
           <source src={content.url} type="video/mp4" />
         </video>
       );
@@ -130,6 +134,7 @@ const RenderContent = ({ content }) => {
       return (
         <div className="w-full">
           <iframe
+            loading="lazy"
             className="w-full h-[500px] rounded"
             src={`https://www.figma.com/embed?embed_host=chatgpt&url=${encodeURIComponent(
               content.url
@@ -171,6 +176,7 @@ const RenderContent = ({ content }) => {
       return (
         <div className="w-full h-[300px] rounded overflow-hidden">
           <iframe
+            loading="lazy"
             src={content.embedUrl}
             className="w-full h-full"
             seamless="seamless"
@@ -214,6 +220,8 @@ const TabbedMedia = ({ tabs }) => {
         {tabs[activeTab].type === "image" ? (
           <Zoom key={tabs[activeTab].url}>
             <img
+              loading="lazy"
+              decoding="async"
               src={tabs[activeTab].url}
               alt={tabs[activeTab].alt}
               className="w-full rounded"
@@ -223,6 +231,7 @@ const TabbedMedia = ({ tabs }) => {
           <video
             key={tabs[activeTab].url} // Forces React to reload the video
             controls
+            preload="metadata"
             className="w-full"
           >
             <source src={tabs[activeTab].url} type="video/mp4" />
