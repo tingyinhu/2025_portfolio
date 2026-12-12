@@ -123,7 +123,7 @@
   },
   "notFound": {
     "title": "找不到頁面",
-    "subtitle": "這個頁面不在畫布上。",
+    "subtitle": "",
     "description": "連結可能已失效，或頁面已經移動。回到首頁繼續看看作品吧。",
     "buttonText": "回到首頁"
   }
