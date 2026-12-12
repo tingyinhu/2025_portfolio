@@ -123,7 +123,7 @@
   },
   "notFound": {
     "title": "Page Not Found",
-    "subtitle": "This page wandered off the canvas.",
+    "subtitle": "",
     "description": "The link may be broken or the page may have moved. Let’s get you back to the work.",
     "buttonText": "Back to Home"
   }
