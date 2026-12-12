@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+import usePageTitle from "../../../hooks/usePageTitle";
 import BrandingIcon from "../../../Assets/icon/BrandingIcon.svg";
 import CaseStudyIcon from "../../../Assets/icon/CaseStudyIcon.svg";
 import VisualDesignIcon from "../../../Assets/icon/VisualIcon.svg";
@@ -11,6 +13,8 @@ const categoryIcons = {
 };
 
 const Banner = ({ category, title, background }) => {
+  usePageTitle(title);
+
   return (
     <div className="h-[450px] flex items-center">
       {/* Background */}
@@ -36,6 +40,12 @@ const Banner = ({ category, title, background }) => {
       </div>
     </div>
   );
+};
+
+Banner.propTypes = {
+  category: PropTypes.string,
+  title: PropTypes.string.isRequired,
+  background: PropTypes.string,
 };
 
 export default Banner;

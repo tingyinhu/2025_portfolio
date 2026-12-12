@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 const Button = ({ size, color, outline, icon, children, onClick }) => {
   // Base
@@ -72,6 +72,15 @@ const Button = ({ size, color, outline, icon, children, onClick }) => {
       {children}
     </button>
   );
+};
+
+Button.propTypes = {
+  size: PropTypes.oneOf(["primary", "secondary"]),
+  color: PropTypes.oneOf(["blue", "orange", "yellow", "pink", "green"]),
+  outline: PropTypes.bool,
+  icon: PropTypes.node,
+  children: PropTypes.node,
+  onClick: PropTypes.func,
 };
 
 export default Button;

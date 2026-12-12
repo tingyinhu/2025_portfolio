@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -23,6 +24,10 @@ const Breadcrumbs = ({ projectTitle }) => {
       </span>
     </div>
   );
+};
+
+Breadcrumbs.propTypes = {
+  projectTitle: PropTypes.string.isRequired,
 };
 
 export default Breadcrumbs;

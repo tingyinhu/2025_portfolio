@@ -1,16 +1,15 @@
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "../i18n"; 
 import Lottie from "lottie-react";
 
 import AboutHeroShape from "../Assets/images/About/AboutHeroShape.json";
+import usePageTitle from "../hooks/usePageTitle";
 import HeroSection from "../Components/global/HeroSection";
 import WhatIDo from "../Components/sections/About/WhatIDo";
 import HowISeeThings from "../Components/sections/About/HowISeeThings";
 import CV from "../Assets/files/CV.pdf"; 
 
 const AboutPage = () => {
-  const navigate = useNavigate();
   const handleCVClick = () => {
     const link = document.createElement("a");
     link.href = CV;
@@ -19,6 +18,7 @@ const AboutPage = () => {
   };
 
   const { t } = useTranslation();
+  usePageTitle(t("sidebar.about"));
 
   return (
     <main className="about-page">

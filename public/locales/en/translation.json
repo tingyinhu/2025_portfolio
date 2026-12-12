@@ -120,5 +120,11 @@
     "home": "Home",
     "about": "About",
     "portfolio": "Portfolio"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "subtitle": "This page wandered off the canvas.",
+    "description": "The link may be broken or the page may have moved. Let’s get you back to the work.",
+    "buttonText": "Back to Home"
   }
 }

@@ -1,10 +1,9 @@
-import React from "react";
 import Banner from "../../Components/sections/Projects/Banner";
 import Breadcrumbs from "../../Components/sections/Projects/Breadcrumbs";
 import InformationBox from "../../Components/sections/Projects/InformationBox";
 import Content from "../../Components/sections/Projects/Content";
 
-const KaviProject = ({ project }) => {
+const KaviProject = () => {
   return (
     <main className="w-full">
       {/* Banner */}

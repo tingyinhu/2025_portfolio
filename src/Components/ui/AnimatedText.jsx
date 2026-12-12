@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import anime from "animejs";
 
@@ -34,6 +35,12 @@ const AnimatedText = ({ text, className, tag }) => {
       <span ref={textRef}>{text}</span>
     </HeadingTag>
   );
+};
+
+AnimatedText.propTypes = {
+  text: PropTypes.string.isRequired,
+  className: PropTypes.string,
+  tag: PropTypes.string,
 };
 
 export default AnimatedText;

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import anime from "animejs";
 import Button from "../ui/Button";
@@ -108,6 +109,21 @@ const HeroSection = ({
       )}
     </section>
   );
+};
+
+HeroSection.propTypes = {
+  title: PropTypes.string,
+  subtitle: PropTypes.string,
+  description: PropTypes.string,
+  numbers: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+      label: PropTypes.string,
+    })
+  ),
+  buttonText: PropTypes.string,
+  animation: PropTypes.node,
+  onButtonClick: PropTypes.func,
 };
 
 export default HeroSection;

@@ -1,5 +1,3 @@
-import KindbridgeProject from "../Pages/ProjectPages/KindbridgeProject";
-
 const ProjectContent = {
   CasscycleProject: {
     category: "CaseStudy",

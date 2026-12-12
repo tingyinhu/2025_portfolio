@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
@@ -62,6 +62,17 @@ const ProjectCard = ({ project }) => {
       </div>
     </div>
   );
+};
+
+ProjectCard.propTypes = {
+  project: PropTypes.shape({
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string,
+    tools: PropTypes.arrayOf(PropTypes.string).isRequired,
+    category: PropTypes.string,
+    image: PropTypes.string,
+    link: PropTypes.string,
+  }).isRequired,
 };
 
 export default ProjectCard;

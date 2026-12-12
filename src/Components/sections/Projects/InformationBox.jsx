@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faExclamationCircle,
@@ -124,6 +125,15 @@ const InformationBox = ({
       <p>{date}</p>
     </div>
   );
+};
+
+InformationBox.propTypes = {
+  category: PropTypes.string,
+  problem: PropTypes.string,
+  solution: PropTypes.string,
+  tools: PropTypes.arrayOf(PropTypes.string).isRequired,
+  roles: PropTypes.arrayOf(PropTypes.string).isRequired,
+  date: PropTypes.string,
 };
 
 export default InformationBox;

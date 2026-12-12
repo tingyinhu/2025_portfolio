@@ -2,11 +2,13 @@ import { useTranslation } from "react-i18next";
 import "../i18n"; 
 import Lottie from "lottie-react";
 import PortfolioHeroShape from "../Assets/images/Portfolio/PortfolioHeroShape.json";
+import usePageTitle from "../hooks/usePageTitle";
 import HeroSection from "../Components/global/HeroSection";
 import Filter from "../Components/sections/Portfolio/Filter";
 
 const PortfolioPage = () => {
   const { t } = useTranslation();
+  usePageTitle(t("sidebar.portfolio"));
 
   return (
     <main className="portfolio-page">

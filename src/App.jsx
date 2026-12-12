@@ -5,25 +5,26 @@ import {
   Outlet,
   useLocation,
 } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import Sidebar from "./Components/global/Sidebar";
 import Footer from "./Components/global/Footer";
 import HomePage from "./Pages/HomePage";
-import AboutPage from "./Pages/AboutPage";
-import PortfolioPage from "./Pages/PortfolioPage";
-import CasscycleProject from "./Pages/ProjectPages/CasscycleProject";
-import MobinDonutProject from "./Pages/ProjectPages/MobinDonutProject";
-import EateryProject from "./Pages/ProjectPages/EateryProject";
-import KaviProject from "./Pages/ProjectPages/KaviProject";
-import LmsProject from "./Pages/ProjectPages/LmsProject";
-import TiannliProject from "./Pages/ProjectPages/TiannliProject";
-import ToliCuliPaliProject from "./Pages/ProjectPages/ToliCuliPaliProject";
-import ViidaProject from "./Pages/ProjectPages/ViidaProject";
-import UiuProject from "./Pages/ProjectPages/UiuProject";
-import PetronewProject from "./Pages/ProjectPages/PetronewProject";
-import CanadacaProject from "./Pages/ProjectPages/CanadacaProject";
-import FoodLoopProject from "./Pages/ProjectPages/FoodLoopProject";
-import KindbridgeProject from "./Pages/ProjectPages/KindbridgeProject";
+const AboutPage = lazy(() => import("./Pages/AboutPage"));
+const PortfolioPage = lazy(() => import("./Pages/PortfolioPage"));
+const CasscycleProject = lazy(() => import("./Pages/ProjectPages/CasscycleProject"));
+const MobinDonutProject = lazy(() => import("./Pages/ProjectPages/MobinDonutProject"));
+const EateryProject = lazy(() => import("./Pages/ProjectPages/EateryProject"));
+const KaviProject = lazy(() => import("./Pages/ProjectPages/KaviProject"));
+const LmsProject = lazy(() => import("./Pages/ProjectPages/LmsProject"));
+const TiannliProject = lazy(() => import("./Pages/ProjectPages/TiannliProject"));
+const ToliCuliPaliProject = lazy(() => import("./Pages/ProjectPages/ToliCuliPaliProject"));
+const ViidaProject = lazy(() => import("./Pages/ProjectPages/ViidaProject"));
+const UiuProject = lazy(() => import("./Pages/ProjectPages/UiuProject"));
+const PetronewProject = lazy(() => import("./Pages/ProjectPages/PetronewProject"));
+const CanadacaProject = lazy(() => import("./Pages/ProjectPages/CanadacaProject"));
+const FoodLoopProject = lazy(() => import("./Pages/ProjectPages/FoodLoopProject"));
+const NotFoundPage = lazy(() => import("./Pages/NotFoundPage"));
+const KindbridgeProject = lazy(() => import("./Pages/ProjectPages/KindbridgeProject"));
 
 const Layout = () => {
   const location = useLocation();
@@ -49,7 +50,9 @@ const Layout = () => {
 
       {/* Main Content - 4 cols mobile, 9 cols desktop */}
       <div className="col-span-4 md:col-span-9 m-4">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </div>
 
       {/* Empty column for spacing on the right (1 column) */}
@@ -87,6 +90,7 @@ function App() {
           <Route path="/Canadaca-Project" element={<CanadacaProject />} />
           <Route path="/Foodloop-Project" element={<FoodLoopProject />} />
           <Route path="/Kindbridge-Project" element={<KindbridgeProject />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </Router>

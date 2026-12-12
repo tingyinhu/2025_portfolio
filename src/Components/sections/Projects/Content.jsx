@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
@@ -328,6 +329,38 @@ const Content = ({ projectName }) => {
       </div>
     </div>
   );
+};
+
+// Content blocks come from Data/ProjectContent.jsx; the shape varies by `type`
+RenderContent.propTypes = {
+  content: PropTypes.shape({
+    type: PropTypes.string,
+    bgColor: PropTypes.string,
+    content: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
+    headers: PropTypes.array,
+    rows: PropTypes.array,
+    url: PropTypes.string,
+    alt: PropTypes.string,
+    code: PropTypes.string,
+    tabs: PropTypes.array,
+    embedUrl: PropTypes.string,
+    title: PropTypes.string,
+  }).isRequired,
+};
+
+TabbedMedia.propTypes = {
+  tabs: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string,
+      type: PropTypes.oneOf(["image", "video"]),
+      url: PropTypes.string,
+      alt: PropTypes.string,
+    })
+  ).isRequired,
+};
+
+Content.propTypes = {
+  projectName: PropTypes.string.isRequired,
 };
 
 export default Content;

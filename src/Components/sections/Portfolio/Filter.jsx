@@ -85,7 +85,7 @@ const Filter = () => {
       ) : (
         <div className="grid grid-cols-1 my-10 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard key={project.link} project={project} />
           ))}
         </div>
       )}
